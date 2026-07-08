@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiEdit, FiTrash2, FiEye, FiX, FiCheckCircle, FiClock, FiXCircle, FiMapPin } from 'react-icons/fi';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function MyPropertiesPage() {
     const [properties, setProperties] = useState([]);
@@ -15,7 +16,7 @@ export default function MyPropertiesPage() {
         const fetchMyProperties = async () => {
             const token = localStorage.getItem('token');
             try {
-                const res = await fetch('http://localhost:5000/api/properties/my-properties', {
+                const res = await fetch(apiUrl('/api/properties/my-properties'), {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -40,7 +41,7 @@ export default function MyPropertiesPage() {
 
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`http://localhost:5000/api/properties/my-properties/${id}`, {
+            const res = await fetch(apiUrl(`/api/properties/my-properties/${id}`), {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -102,7 +103,7 @@ export default function MyPropertiesPage() {
             </div>
 
             {/* Table Section */}
-            <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-4xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>

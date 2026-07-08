@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function TenantDashboard() {
     const [user, setUser] = useState(null);
@@ -13,7 +14,7 @@ export default function TenantDashboard() {
         setIsLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/bookings/my-bookings', {
+            const response = await fetch(apiUrl('/api/bookings/my-bookings'), {
                 cache: 'no-store', 
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -61,7 +62,7 @@ export default function TenantDashboard() {
         try {
             const token = localStorage.getItem('token');
 
-            const res = await fetch('http://localhost:5000/api/payments/create-checkout-session', {
+            const res = await fetch(apiUrl('/api/payments/create-checkout-session'), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function BookingRequests() {
     const [bookings, setBookings] = useState([]);
@@ -15,7 +16,7 @@ export default function BookingRequests() {
         setLoading(true);
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch('http://localhost:5000/api/bookings/owner-bookings', {
+            const res = await fetch(apiUrl('/api/bookings/owner-bookings'), {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const data = await res.json();
@@ -36,8 +37,7 @@ export default function BookingRequests() {
 
         const token = localStorage.getItem('token');
         try {
-            // নিশ্চিত করুন এখানে পোর্ট 5000 ব্যবহার করা হচ্ছে
-            const res = await fetch(`http://localhost:5000/api/bookings/${id}`, {
+            const res = await fetch(apiUrl(`/api/bookings/${id}`), {
                 method: 'PATCH',
                 headers: { 
                     'Content-Type': 'application/json',

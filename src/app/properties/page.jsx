@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FiMapPin, FiHome, FiMaximize } from 'react-icons/fi';
+import { apiUrl } from '@/lib/utils';
 
 export default function AllPropertiesPage() {
     const [properties, setProperties] = useState([]);
@@ -15,7 +16,7 @@ export default function AllPropertiesPage() {
         setIsLoading(true);
         try {
             // 🛠️ এখানে সঠিক API লিংকটি দেওয়া হয়েছে
-            const res = await fetch('http://localhost:5000/api/properties/all');
+            const res = await fetch(apiUrl('/api/properties/all'));
             const data = await res.json();
             
             if (res.ok) {

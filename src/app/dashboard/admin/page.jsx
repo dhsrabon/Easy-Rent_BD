@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { FiUsers, FiHome, FiCheckSquare, FiDollarSign, FiTrash2, FiCheck, FiX, FiClock } from 'react-icons/fi';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function AdminDashboard() {
     const [isLoading, setIsLoading] = useState(true);
@@ -18,9 +19,9 @@ export default function AdminDashboard() {
         const token = localStorage.getItem('token');
         try {
             const [statsRes, usersRes, propsRes] = await Promise.all([
-                fetch('http://localhost:5000/api/admin/stats', { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch('http://localhost:5000/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch('http://localhost:5000/api/admin/properties', { headers: { 'Authorization': `Bearer ${token}` } }) 
+                fetch(apiUrl('/api/admin/stats'), { headers: { 'Authorization': `Bearer ${token}` } }),
+                fetch(apiUrl('/api/admin/users'), { headers: { 'Authorization': `Bearer ${token}` } }),
+                fetch(apiUrl('/api/admin/properties'), { headers: { 'Authorization': `Bearer ${token}` } }) 
             ]);
 
             const statsData = await statsRes.json();
@@ -50,7 +51,7 @@ export default function AdminDashboard() {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5000/api/admin/users/${userId}`, {
+            const res = await fetch(apiUrl(`/api/admin/users/${userId}`), {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -73,7 +74,7 @@ export default function AdminDashboard() {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5000/api/admin/properties/${propertyId}/status`, {
+            const res = await fetch(apiUrl(`/api/admin/properties/${propertyId}/status`), {
                 method: 'PUT',
                 headers: { 
                     'Content-Type': 'application/json',

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { FiMail, FiLock, FiArrowRight } from 'react-icons/fi';
 import { FcGoogle } from 'react-icons/fc';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function LoginPage() {
     const router = useRouter();
@@ -22,8 +23,7 @@ export default function LoginPage() {
         setIsLoading(true);
 
         try {
-            // 🛠️ ফিক্স: এখানে পোর্ট 5000 দেওয়া হয়েছে (যেহেতু আপনার ব্যাকএন্ড 5000 পোর্টে চলছে)
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch(apiUrl('/api/auth/login'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(credentials)

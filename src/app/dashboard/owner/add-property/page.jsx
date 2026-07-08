@@ -5,6 +5,7 @@ import { FiArrowLeft, FiUploadCloud, FiX, FiLink } from 'react-icons/fi';
 import { useDropzone } from 'react-dropzone';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function AddPropertyPage() {
     const router = useRouter();
@@ -86,7 +87,7 @@ export default function AddPropertyPage() {
 
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/properties/add-property', {
+            const response = await fetch(apiUrl('/api/properties/add-property'), {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json', 

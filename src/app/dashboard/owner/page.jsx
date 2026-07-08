@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FiDollarSign, FiHome, FiCheckSquare, FiPlus, FiArrowRight, FiList } from 'react-icons/fi';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { apiUrl } from '@/lib/utils';
 
 export default function OwnerDashboard() {
     const [isLoading, setIsLoading] = useState(true);
@@ -18,8 +19,8 @@ export default function OwnerDashboard() {
         const token = localStorage.getItem('token');
         try {
             const [propsRes, booksRes] = await Promise.all([
-                fetch('http://localhost:5000/api/properties/my-properties', { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch('http://localhost:5000/api/bookings/owner-bookings', { headers: { 'Authorization': `Bearer ${token}` } })
+                fetch(apiUrl('/api/properties/my-properties'), { headers: { 'Authorization': `Bearer ${token}` } }),
+                fetch(apiUrl('/api/bookings/owner-bookings'), { headers: { 'Authorization': `Bearer ${token}` } })
             ]);
 
             const properties = await propsRes.json();

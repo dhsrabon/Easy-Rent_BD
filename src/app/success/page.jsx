@@ -3,6 +3,7 @@ import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 function SuccessContent() {
     const searchParams = useSearchParams();
@@ -31,7 +32,7 @@ function SuccessContent() {
             }
 
             // ব্যাকএন্ডে রিকোয়েস্ট পাঠানো হচ্ছে
-            const res = await fetch('http://localhost:5000/api/payments/confirm', {
+            const res = await fetch(apiUrl('/api/payments/confirm'), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

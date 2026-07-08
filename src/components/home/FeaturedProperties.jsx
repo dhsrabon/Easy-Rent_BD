@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import PropertyCard from './PropertyCard'; 
+import { apiUrl } from '@/lib/utils';
 
 export default function FeaturedProperties() {
     const [properties, setProperties] = useState([]);
@@ -10,7 +11,7 @@ export default function FeaturedProperties() {
         const fetchProperties = async () => {
             try {
                 // 🛠️ API কল করা হচ্ছে
-                const res = await fetch('http://localhost:5000/api/properties');
+                const res = await fetch(apiUrl('/api/properties'));
                 const data = await res.json();
                 
                 // 🛠️ ব্রাউজারের কনসোলে দেখার জন্য এই লাইনটি অ্যাড করা হলো

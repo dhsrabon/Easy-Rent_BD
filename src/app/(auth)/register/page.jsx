@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { FiUser, FiMail, FiLock, FiImage, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 import { FcGoogle } from 'react-icons/fc';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -24,8 +25,7 @@ export default function RegisterPage() {
         setIsLoading(true);
 
         try {
-            // 🛠️ ফিক্স: এখানে পোর্ট 5000 দেওয়া হয়েছে
-            const response = await fetch('http://localhost:5000/api/auth/register', {
+            const response = await fetch(apiUrl('/api/auth/register'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData) 

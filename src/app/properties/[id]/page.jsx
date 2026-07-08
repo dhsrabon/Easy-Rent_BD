@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiMapPin, FiX, FiCheck, FiCalendar, FiMessageSquare } from 'react-icons/fi';
 import { FaBath, FaBed } from 'react-icons/fa';
 import { toast } from 'react-hot-toast';
+import { apiUrl } from '@/lib/utils';
 
 // 🛠️ CustomerReviews কম্পোনেন্ট ইমপোর্ট করা হলো
 // (আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী পাথটি যদি ভিন্ন হয়, তবে ঠিক করে নিবেন)
@@ -21,7 +22,7 @@ export default function SinglePropertyPage() {
     useEffect(() => {
         const fetchProperty = async () => {
             try {
-                const res = await fetch(`http://localhost:5000/api/properties/${id}`);
+                const res = await fetch(apiUrl(`/api/properties/${id}`));
                 const data = await res.json();
                 if (res.ok) setProperty(data);
             } catch (err) { console.error("Error:", err); }
@@ -35,7 +36,7 @@ export default function SinglePropertyPage() {
         const token = localStorage.getItem('token');
         
         try {
-            const res = await fetch('http://localhost:5000/api/bookings', {
+            const res = await fetch(apiUrl('/api/bookings'), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -89,7 +90,7 @@ export default function SinglePropertyPage() {
             {/* Main Content */}
             <div className="max-w-6xl mx-auto px-4 pt-10">
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-gray-100">
-                    <img src={property.image} className="w-full h-[500px] object-cover rounded-[2rem] mb-8" alt={property.title} />
+                    <img src={property.image} className="w-full h-125 object-cover rounded-4xl mb-8" alt={property.title} />
                     
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                         <div>
